@@ -118,7 +118,23 @@ export struct Main {
           })
           .onClick(() => {
             //将当前设置为已完成
+            if(taskItem.isCompleted==1){
+              promptAction.showToast({
+                message:'该事项已完成'
+              })
+              return
+            }
+            taskItem.isCompleted=1
             //如果时已办事项，就提示已经完成  不能完成
+            // this.updateTaskData({
+
+            // })
+            taskItemDB.update({
+                id:taskItem.id,
+                isCompleted:taskItem.isCompleted
+            })
+
+
 
           })
       Text("删除")
@@ -177,7 +193,7 @@ export struct Main {
 
         }.width(12)
         .height(12)
-        .backgroundColor(taskItem.getTaskColor())
+        .backgroundColor(taskItem.isCompleted?Color.White:taskItem.getTaskColor())
         .borderRadius('50%')
       }
       // if (this.isEditing) {
@@ -241,12 +257,13 @@ export struct Main {
   //获取task数据
   async getTaskData(){
     const list= await taskItemDB.query()  as ITaskItem[]
+    this.taskList=[]
     list.map((item)=>{
      this.taskList.push(new TaskItem(item))
     })
-    promptAction.showToast({
-      message:JSON.stringify(this.taskList)
-    })
+    // promptAction.showToast({
+    //   message:JSON.stringify(this.taskList)
+    // })
   }
   //添加数据
   async insertTaskData(item:ITaskItem){
@@ -258,6 +275,30 @@ export struct Main {
   async deleteTaskData(ids:number[]){
     await taskItemDB.delete(ids)
   }
+  //搜索
+ async  querySearchTask(value:string){
+
+   await this.getTaskData()
+    if (value==""){
+      // this.getTaskData()
+      return
+    }
+    // 创建正则表达式（不区分大小写）
+    // const regex = new RegExp(value, 'i');
+
+    const arr=this.taskList
+   this.taskList=[]
+    this.taskList=arr.filter(item=>item.taskName.includes(value))
+    promptAction.showToast({
+      message:JSON.stringify(this.taskList)
+    })
+    // return itemList.filter(item =>
+    // regex.test(item.name))
+
+
+
+  }
+
   aboutToAppear(): void {
     this.getTaskData()
   }
@@ -269,7 +310,7 @@ export struct Main {
             .width('100%')
             .height(40)
             .onSubmit((value: string) => {
-              // this.querySearchTask(value)
+              this.querySearchTask(value)
             })
 
 

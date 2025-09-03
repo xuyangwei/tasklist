@@ -14,7 +14,7 @@ struct UserAgreementPage {
   build() {
     Column() {
       Row() {
-        Image($r('app.media.icon'))
+        Image($r('app.media.ic_back'))
           .width(24)
           .margin({ left: 16 })
           .onClick(()=>{

@@ -39,19 +39,31 @@ struct Index {
     Column() {
       Tabs({ barPosition: BarPosition.End, controller: this.controller }) {
         TabContent() {
-          Main()
+          if(this.currentIndex==0) {
+
+            Main()
+          }
         }.tabBar(this.TabBuilder("清单", 0, $r('app.media.c_book'), $r('app.media.book')))
         TabContent() {
-          DueTime()
+          if(this.currentIndex==1) {
+
+            DueTime()
+          }
         }.tabBar(this.TabBuilder("截止时间", 1, $r('app.media.timeselect'), $r('app.media.timeunselect')))
         TabContent() {
-          Note()
+          if(this.currentIndex==2) {
+            Note()
+          }
         }.tabBar(this.TabBuilder("笔记", 2, $r('app.media.notesel'), $r('app.media.note')))
         TabContent() {
-          Time()
+          if(this.currentIndex==3) {
+            Time()
+          }
         }.tabBar(this.TabBuilder("时间轴", 3, $r('app.media.timeselect'), $r('app.media.timeunselect')))
         TabContent() {
-          About()
+          if(this.currentIndex==4) {
+            About()
+          }
         }.tabBar(this.TabBuilder("关于", 4, $r('app.media.c_my'), $r('app.media.my')))
       }.onChange((index: number) => {
         this.currentIndex = index

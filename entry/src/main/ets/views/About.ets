@@ -22,13 +22,17 @@ export struct About {
     Column() {
 
       Row() {
-        Image($r('app.media.icon'))
-          .width(24)
-          .margin({ left: 16 })
-          .onClick(()=>{
-            // yTRouter.routerBack()
+        Column(){
 
-          })
+        }.width(24)
+        .height(24)
+        // Image($r('app.media.ic_back'))
+        //   .width(24)
+        //   .margin({ left: 16 })
+        //   .onClick(()=>{
+        //     // yTRouter.routerBack()
+        //
+        //   })
         Text('关于我们')
         Column(){
 
@@ -38,8 +42,6 @@ export struct About {
       .width('100%')
       .justifyContent(FlexAlign.SpaceBetween)
       .height(44)
-      .padding({ top: 44 })
-
       Column() {
         Image($r('app.media.icon'))
           .width(100)
@@ -57,7 +59,7 @@ export struct About {
                 Text(item).fontSize(13)
                   .fontColor(Color.Black)
                 Blank()
-                Image($r('app.media.icon')).width('24').height('24').margin({ right: 10 })
+                Image($r('app.media.arrow_right')).width('24').height('24').margin({ right: 10 })
               }.width('100%')
               .onClick(() => {
                 switch (index) {
